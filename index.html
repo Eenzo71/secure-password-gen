@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure Passwords</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>GERADOR DE <span class="highlight-text">SENHAS</span></h1>
+            <p>Segurança e Criptografia</p>
+        </header>
+
+        <div class="display-container">
+            <input type="text" id="password-display" placeholder="P4$$W0RD" readonly>
+            <button id="copy-btn" title="Copiar Senha">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+            </button>
+        </div>
+
+        <div class="strength-meter">
+            <div class="strength-bar" id="strength-bar"></div>
+            <span id="strength-text">Nível: Aguardando...</span>
+        </div>
+
+        <div class="controls">
+            <div class="control-group">
+                <label>Tamanho: <span id="length-value" class="highlight-text">16</span></label>
+                <input type="range" id="length-slider" min="4" max="32" value="16">
+            </div>
+
+            <div class="settings-grid">
+                <label class="checkbox-container">
+                    <input type="checkbox" id="include-uppercase" checked>
+                    <span class="checkmark"></span>
+                    Maiúsculas (A-Z)
+                </label>
+
+                <label class="checkbox-container">
+                    <input type="checkbox" id="include-numbers" checked>
+                    <span class="checkmark"></span>
+                    Números (0-9)
+                </label>
+
+                <label class="checkbox-container">
+                    <input type="checkbox" id="include-symbols">
+                    <span class="checkmark"></span>
+                    Símbolos (!@#)
+                </label>
+            </div>
+        </div>
+
+        <button id="generate-btn">GERAR SENHA SEGURA</button>
+        
+        <div class="separator"></div>
+
+        <div class="tester-section">
+            <h3>Verificador de Força</h3>
+            <input type="text" id="custom-password-input" placeholder="Digite uma senha para testar...">
+            <div id="test-result">Aguardando análise...</div>
+        </div>
+
+        <div id="toast">Senha Copiada!</div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
